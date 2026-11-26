@@ -1,33 +1,75 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111216"><title>Roblox · Tu espacio</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f8">
+<title>Roblox Xlarap | Explora Roblox</title>
 <style>
-:root{color-scheme:dark;--bg:#111216;--panel:#1b1e25;--line:#303541;--muted:#a1a8b6;--blue:#335cff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f7fb;font:14px/1.5 Arial,sans-serif}.top{height:64px;position:sticky;top:0;background:#181a20;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:28px;z-index:5}.brand{font-size:23px;font-weight:900;letter-spacing:-1px}.nav{display:flex;gap:8px}.nav button,.side button{border:0;background:none;color:#c5cad4;padding:10px 13px;border-radius:7px;cursor:pointer}.nav button.active,.side button.active,.side button:hover{background:#2a3040;color:white}.right{margin-left:auto;display:flex;gap:10px;align-items:center}.right input,.field{background:#252a34;border:1px solid #3b4250;border-radius:7px;padding:10px;color:white}.layout{display:flex;min-height:calc(100vh - 64px)}.side{width:210px;flex-shrink:0;padding:20px 12px;background:#15171c;border-right:1px solid var(--line)}.side h5{color:#747d8d;letter-spacing:1px;margin:12px}.side button{display:block;width:100%;text-align:left}.main{padding:30px;max-width:1400px;width:100%;margin:auto}.page{display:none}.page.active{display:block}.hero{padding:35px;border-radius:14px;background:linear-gradient(115deg,#25345d,#3659a5);display:flex;align-items:center;justify-content:space-between;gap:20px}.hero h1{font-size:32px;margin:6px 0}.hero p{color:#d4dcf1}.heroMark{font-size:90px;font-weight:900;opacity:.8}.btn{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:pointer;background:#fff;color:#17191f}.btn.alt{background:#30394e;color:white;border:1px solid #4a5671}.heading{display:flex;justify-content:space-between;align-items:center;margin:10px 0 20px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.art{height:130px;display:grid;place-items:center;font-size:48px;background:linear-gradient(140deg,#364c7d,#242a38)}.cardBody{padding:12px}.card p,.muted{color:var(--muted);font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{background:#303746;color:white;border:1px solid #485267;border-radius:6px;padding:6px 8px}.panel{padding:22px;margin-bottom:15px}.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.avatar{width:90px;height:90px;border-radius:50%;background:#303b5b;display:grid;place-items:center;font-size:48px}.field{display:block;width:100%;margin:7px 0 14px}.look{display:flex;gap:10px;flex-wrap:wrap}.look span{background:#303746;padding:12px;border-radius:8px;font-size:26px}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#303746;padding:10px 16px;border-radius:8px;display:none}.toast.show{display:block}footer{color:#78808d;border-top:1px solid var(--line);padding:20px 0;margin-top:35px;font-size:11px}@media(max-width:800px){.top{padding:0 12px;gap:10px}.nav{display:none}.layout{display:block}.side{width:auto;display:flex;overflow:auto;padding:7px}.side h5{display:none}.side button{white-space:nowrap;width:auto}.main{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:22px}.hero h1{font-size:25px}.heroMark{font-size:50px}.right input{width:120px}}
-</style></head><body>
-<header class="top"><div class="brand">◇ roblox</div><nav class="nav"><button class="active" data-page="inicio">Descubrir</button><button data-page="catalogo">Marketplace</button><button data-page="avatar">Avatar</button></nav><div class="right"><input id="searchAll" placeholder="Buscar..."><button class="btn alt" data-page="perfil">Mi perfil</button></div></header>
-<div class="layout"><aside class="side"><h5>MENÚ</h5><button class="active" data-page="inicio">⌂ Inicio</button><button data-page="perfil">♙ Mi perfil</button><button data-page="avatar">♟ Avatar</button><button data-page="juegos">◈ Experiencias</button><button data-page="catalogo">▤ Marketplace</button><button data-page="inventario">▦ Inventario</button><button data-page="favoritos">♡ Favoritos</button><button data-page="robux">◆ Mis Robux</button></aside>
-<main class="main">
-<section class="page active" id="p-inicio"><div class="hero"><div><small>TU MUNDO. TUS REGLAS.</small><h1>¿Qué vas a jugar hoy?</h1><p>Explora experiencias, crea tu estilo y organiza tu perfil.</p><button class="btn" data-page="juegos">Explorar experiencias</button></div><div class="heroMark">R</div></div><div class="heading"><h2>Experiencias populares</h2><button class="btn alt" data-page="juegos">Ver todas</button></div><div class="grid" id="homeGames"></div></section>
-<section class="page" id="p-juegos"><div class="heading"><h1>Experiencias</h1><input class="field" style="max-width:260px" id="gameSearch" placeholder="Buscar experiencia"></div><div class="grid" id="games"></div></section>
-<section class="page" id="p-catalogo"><div class="heading"><div><h1>Marketplace</h1><p class="muted">Artículos de muestra para personalizar tu look visual.</p></div><button class="btn" onclick="window.open('https://www.roblox.com/catalog','_blank')">Catálogo oficial ↗</button></div><div class="grid" id="items"></div></section>
-<section class="page" id="p-avatar"><h1>Avatar</h1><div class="panel row"><div class="avatar">♟</div><div><h2>Mi avatar visual</h2><p class="muted">Elige artículos en Marketplace para crear una vista previa.</p><button class="btn" data-page="catalogo">Elegir artículos</button><button class="btn alt" onclick="window.open('https://www.roblox.com/my/avatar','_blank')">Editor oficial ↗</button></div></div><div class="panel"><h2>Mi look</h2><div class="look" id="look"></div></div></section>
-<section class="page" id="p-perfil"><h1>Mi perfil</h1><div class="panel row"><div class="avatar">♙</div><div><h2 id="profileTitle">Mi perfil</h2><p class="muted" id="profileDescription">Perfil visual guardado en este dispositivo.</p><small>PERFIL LOCAL · NO OFICIAL</small></div></div><div class="panel"><h2>Editar perfil</h2><label>Nombre visible<input class="field" id="profileName" maxlength="24" placeholder="Tu nombre"></label><label>Descripción<textarea class="field" id="profileBio" maxlength="160" rows="3" placeholder="Escribe algo sobre ti"></textarea></label><button class="btn" id="saveProfile">Guardar perfil</button></div><div class="panel"><h2>Artículos elegidos</h2><div class="look" id="profileLook"></div></div></section>
-<section class="page" id="p-inventario"><h1>Inventario local</h1><div class="grid" id="inventory"></div></section><section class="page" id="p-favoritos"><h1>Favoritos</h1><div class="grid" id="favorites"></div></section>
-<section class="page" id="p-robux"><h1>Mis Robux</h1><div class="panel"><h2>Saldo real: no disponible</h2><p class="muted">Esta página independiente no puede consultar ni modificar el saldo real de tu cuenta.</p><button class="btn" onclick="window.open('https://www.roblox.com/upgrades/robux','_blank')">Roblox oficial ↗</button></div></section>
-<footer>Interfaz independiente de demostración. Roblox es una marca de Roblox Corporation; esta página no está afiliada ni conectada a tu cuenta.</footer></main></div><div class="toast" id="toast"></div>
+:root{--ink:#191b1f;--muted:#70757d;--line:#e5e6e8;--bg:#f7f7f8;--white:#fff;--dark:#232527;--red:#e2231a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 clamp(14px,4vw,54px);gap:30px;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:900;letter-spacing:-1.3px;white-space:nowrap}
+.mark{width:23px;height:23px;background:#111;display:inline-grid;place-items:center;transform:rotate(15deg);border-radius:2px}.mark:after{content:"";width:7px;height:7px;background:white;border-radius:1px}
+.nav{display:flex;align-items:center;gap:25px;flex:1}.nav a{font-weight:700;color:#4c5057}.nav a:hover,.nav a.active{color:#111}
+.search{width:min(310px,27vw);height:38px;border:1px solid #d9dadd;background:#f5f5f6;border-radius:7px;padding:0 12px;outline:none}.search:focus{border-color:#888;background:white}
+.wrap{max-width:1220px;margin:auto;padding:32px 26px 55px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 32px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.intro h1{font-size:32px;line-height:1.12;margin:0 0 10px;letter-spacing:-1px}.intro p{margin:0;color:var(--muted);max-width:620px}.introMark{font-size:62px;font-weight:900;letter-spacing:-5px;color:#e7e8ea}
+.section{margin-top:32px}.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:15px}.sectionHead h2{font-size:21px;margin:0}.sectionHead p{color:var(--muted);margin:3px 0 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;gap:14px;align-items:center;min-height:102px;transition:transform .15s,border-color .15s}.tile:hover{transform:translateY(-2px);border-color:#b9bbc0}
+.tileIcon{width:54px;height:54px;border-radius:9px;background:#f0f1f2;display:grid;place-items:center;font-size:25px;flex:none}
+.tile h3{font-size:16px;margin:0 0 4px}.tile p{font-size:12px;color:var(--muted);margin:0}.arrow{margin-left:auto;color:#92969d;font-size:20px}
+.quick{display:flex;gap:9px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid #dfe0e2;background:white;border-radius:7px;padding:9px 13px;font-weight:700;font-size:13px}.pill:hover{background:#f0f0f1}
+.notice{margin-top:28px;padding:14px 16px;border:1px solid #e4e4e5;border-radius:8px;color:#62666d;background:#fff;font-size:12px}
+footer{border-top:1px solid var(--line);padding:22px 0;margin-top:34px;color:#777d85;font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:800px){.top{gap:14px;height:auto;min-height:62px;flex-wrap:wrap;padding:12px 15px}.nav{order:3;flex-basis:100%;overflow:auto;gap:18px;padding:3px 0}.nav a{white-space:nowrap;font-size:13px}.search{margin-left:auto;width:min(220px,48vw)}.wrap{padding:20px 14px 40px}.intro{padding:22px}.intro h1{font-size:25px}.introMark{font-size:42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.tile{min-height:84px}.introMark{display:none}.logo{font-size:21px}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="logo" href="https://www.roblox.com/" aria-label="Roblox oficial"><span class="mark"></span><span>ROBLOX</span></a>
+<nav class="nav" aria-label="Navegación principal">
+<a class="active" href="#explorar">Explorar</a>
+<a href="https://www.roblox.com/charts" target="_blank" rel="noopener">Charts</a>
+<a href="https://www.roblox.com/catalog" target="_blank" rel="noopener">Marketplace</a>
+<a href="https://www.roblox.com/search/users" target="_blank" rel="noopener">Personas</a>
+<a href="https://www.roblox.com/communities" target="_blank" rel="noopener">Comunidades</a>
+</nav>
+<form id="searchForm" role="search"><input class="search" id="search" type="search" placeholder="Buscar experiencias o personas" aria-label="Buscar experiencias o personas"></form>
+</header>
+<main class="wrap" id="explorar">
+<section class="intro">
+<div><h1>Explora el universo de Roblox</h1><p>Accesos directos a las secciones públicas de Roblox. Explora experiencias, descubre artículos y encuentra perfiles sin iniciar sesión aquí.</p></div>
+<div class="introMark" aria-hidden="true">R</div>
+</section>
+<section class="section">
+<div class="sectionHead"><div><h2>Descubrir</h2><p>Encuentra experiencias y contenido en Roblox.</p></div></div>
+<div class="grid">
+<a class="tile" href="https://www.roblox.com/discover" target="_blank" rel="noopener"><span class="tileIcon">🎮</span><span><h3>Experiencias</h3><p>Explora juegos y mundos creados por la comunidad.</p></span><span class="arrow">›</span></a>
+<a class="tile" href="https://www.roblox.com/charts" target="_blank" rel="noopener"><span class="tileIcon">📈</span><span><h3>Más populares</h3><p>Consulta las experiencias destacadas.</p></span><span class="arrow">›</span></a>
+<a class="tile" href="https://www.roblox.com/catalog" target="_blank" rel="noopener"><span class="tileIcon">🛍️</span><span><h3>Marketplace</h3><p>Descubre ropa, accesorios y artículos de avatar.</p></span><span class="arrow">›</span></a>
+<a class="tile" href="https://www.roblox.com/search/users" target="_blank" rel="noopener"><span class="tileIcon">👤</span><span><h3>Buscar personas</h3><p>Encuentra perfiles públicos de Roblox.</p></span><span class="arrow">›</span></a>
+<a class="tile" href="https://www.roblox.com/communities" target="_blank" rel="noopener"><span class="tileIcon">👥</span><span><h3>Comunidades</h3><p>Visita comunidades y grupos.</p></span><span class="arrow">›</span></a>
+<a class="tile" href="https://www.roblox.com/blog" target="_blank" rel="noopener"><span class="tileIcon">📰</span><span><h3>Noticias</h3><p>Lee novedades y anuncios de Roblox.</p></span><span class="arrow">›</span></a>
+</div>
+</section>
+<section class="section">
+<div class="sectionHead"><div><h2>Ayuda y creación</h2><p>Recursos oficiales de Roblox.</p></div></div>
+<div class="grid">
+<a class="tile" href="https://create.roblox.com/" target="_blank" rel="noopener"><span class="tileIcon">🧰</span><span><h3>Creator Hub</h3><p>Herramientas y documentación para creadores.</p></span><span class="arrow">›</span></a>
+<a class="tile" href="https://www.roblox.com/help" target="_blank" rel="noopener"><span class="tileIcon">❔</span><span><h3>Centro de ayuda</h3><p>Consulta la ayuda oficial de Roblox.</p></span><span class="arrow">›</span></a>
+<a class="tile" href="https://www.roblox.com/" target="_blank" rel="noopener"><span class="tileIcon">↗</span><span><h3>Roblox.com</h3><p>Abre el sitio oficial de Roblox.</p></span><span class="arrow">›</span></a>
+</div>
+</section>
+<div class="notice">Roblox Xlarap es una página independiente de acceso rápido. No es un producto oficial ni está afiliada a Roblox Corporation. No solicita contraseñas, cookies ni datos de cuenta. Algunas funciones de Roblox pueden requerir iniciar sesión directamente en el sitio oficial.</div>
+<footer><span>Roblox Xlarap · Accesos públicos</span><span>Los enlaces abren páginas de Roblox en una pestaña nueva.</span></footer>
+</main>
 <script>
-const games=[['Brookhaven RP','Roleplay','🏙️'],['Adopt Me!','Roleplay','🐶'],['Blox Fruits','Aventura','⚔️'],['Tower of Hell','Obby','🗼'],['Murder Mystery 2','Aventura','🕵️'],['Dress to Impress','Roleplay','👗'],['DOORS','Aventura','🚪'],['Vehicle Legends','Simulación','🏎️']];
-const items=[['Gorra urbana','Sombreros','🧢'],['Cabello clásico','Accesorios','💇'],['Sudadera negra','Ropa','👕'],['Alas brillantes','Accesorios','🪽'],['Cara sonriente','Caras','☺️'],['Gafas oscuras','Accesorios','🕶️'],['Camiseta roja','Ropa','👚'],['Corona dorada','Sombreros','👑']];
-const $=s=>document.querySelector(s), get=k=>JSON.parse(localStorage.getItem(k)||'[]'), set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
-function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='p-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p))}
-document.querySelectorAll('[data-page]').forEach(x=>x.onclick=()=>page(x.dataset.page));
-function gameCard(g){return '<article class="card"><div class="art">'+g[2]+'</div><div class="cardBody"><b>'+g[0]+'</b><p>'+g[1]+'</p><button class="btn alt" onclick="window.open(\'https://www.roblox.com/discover\',\'_blank\')">Abrir Roblox ↗</button></div></article>'}
-function itemCard(it,i){return '<article class="card"><div class="art">'+it[2]+'</div><div class="cardBody"><b>'+it[0]+'</b><p>'+it[1]+' · Muestra</p><div class="actions"><button onclick="toggle(\'favorites\','+i+')">♡ Favorito</button><button onclick="toggle(\'inventory\','+i+')">Guardar</button><button onclick="toggle(\'equipped\','+i+')">Usar</button></div></div></article>'}
-function toggle(k,i){let a=get(k);a=a.includes(i)?a.filter(x=>x!==i):[...a,i];set(k,a);render();toast('Colección actualizada')}
-function render(){ $('#homeGames').innerHTML=games.slice(0,4).map(gameCard).join('');$('#games').innerHTML=games.map(gameCard).join('');$('#items').innerHTML=items.map(itemCard).join('');$('#inventory').innerHTML=get('inventory').map(i=>itemCard(items[i],i)).join('')||'<p class="muted">Aún no guardas artículos.</p>';$('#favorites').innerHTML=get('favorites').map(i=>itemCard(items[i],i)).join('')||'<p class="muted">Aún no tienes favoritos.</p>';let look=get('equipped').map(i=>'<span>'+items[i][2]+'</span>').join('')||'<p class="muted">Todavía no has elegido artículos.</p>';$('#look').innerHTML=look;$('#profileLook').innerHTML=look}
-$('#saveProfile').onclick=()=>{let p={name:$('#profileName').value.trim()||'Mi perfil',bio:$('#profileBio').value.trim()};set('profile',p);$('#profileTitle').textContent=p.name;$('#profileDescription').textContent=p.bio||'Perfil visual guardado en este dispositivo.';toast('Perfil guardado localmente')};
-let p=get('profile');if(p&&p.name){$('#profileName').value=p.name;$('#profileBio').value=p.bio||'';$('#profileTitle').textContent=p.name;$('#profileDescription').textContent=p.bio||'Perfil visual guardado en este dispositivo.'}
-$('#gameSearch').oninput=e=>{$('#games').innerHTML=games.filter(g=>g[0].toLowerCase().includes(e.target.value.toLowerCase())).map(gameCard).join('')};
-$('#searchAll').oninput=e=>{if(e.target.value){page('juegos');$('#gameSearch').value=e.target.value;$('#gameSearch').dispatchEvent(new Event('input'))}};
-render();
-</script></body></html>
+document.getElementById('searchForm').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('search').value.trim();if(!q)return;var url='https://www.roblox.com/discover?Keyword='+encodeURIComponent(q);window.open(url,'_blank','noopener')});
+</script>
+</body>
+</html>
